@@ -1,0 +1,134 @@
+{% extends 'basic.html' %}
+    {% block title %}Hotel Broomk
+    {% endblock title %}
+    {% block body %}
+     <!--Booking Section starts here-->
+    <section>
+        <div class="container-fluid py-5 px-5 ">
+            <form action="" method="POST">
+            {% csrf_token %}
+            <div class="row justify-content-center py-5 bg-light">
+                <div class="col-lg-4">
+                    <label for="">Location</label>
+                    <select class="form-control" name="search_location" id="roomstatus">
+                        <!--Hotel id and location-->
+                        <option>Location</option>
+                        {% for each_location,each_hotel_id in all_location %}
+                            <option value={{each_hotel_id}}>{{each_location}}</option>
+                        {% endfor %}    
+                         
+                    </select>
+                </div>
+                {%load app_tags%}
+                <div class="col-lg-2">
+                    <label for="">Check in</label>
+                    <input class="form-control mr-sm-2" type="date" placeholder="Check in" name="cin" min={%todays_date%} max={% max_date %} aria-label="Search" required="True">
+                </div>
+                <div class="col-lg-2">
+                    <label for="">Check Out</label>
+                    <input class="form-control mr-sm-2" type="date" placeholder="Check out" name="cout" min={%tommorow%} max={% max_date%} aria-label="Search" required="True">
+                </div>
+                <div class="col-lg-2">
+                    <label for="">Person</label>
+                    <input class="form-control mr-sm-2" type="number" placeholder="Person" name="capacity" aria-label="Search" required="True">
+                </div>
+                <div class="col-lg-2">
+
+                    <input type="submit" value="Check Availabilty" class="form-control mr-sm-2 btn btn-primary my-4" style="position: relative;top: 7px;">
+                </div>
+                {% if rooms %}
+                <p class="text-center text-success">Rooms Available</p>
+                {% endif %}
+                
+            </div>
+            </form>
+
+        </div>
+    </section>
+    <!--Booking Section ends here-->
+    <!--Fetched reults appear here-->
+    <div class="container-fluid px-0 mx-aut">
+        {% if rooms %}
+           <table class="table">
+               <thead class="o">
+                <th>Type</th>
+                <th>Location</th>
+                <th>Person</th>
+                <th>price</th>
+                <th>Action</th>
+            </thead>
+            {% for r in rooms %}
+                <tr class="">
+                <td>{{ r.get_room_type_display }}</td>
+                <td>{{ r.hotel.location }}</td>
+                <td>{{ r.capacity }}</td>
+                <td>{{ r.price }}</td>
+                
+                <td><a href="/user/book-room?roomid={{r.id}}"><button class="btn btn-warning">Book Now</button></a></td>
+                </tr>
+            {% endfor %}
+            
+           </table> 
+        {% endif %}
+    </div>
+    <!--Fetched results ends here-->
+
+
+    <h3 class="text-center text-dark">Rooms Types</h3>
+
+    <!--Room tables starts here-->
+    <div class="container-fluid px-0" style="border:1px solid red">
+
+        <div class="container my-4">
+    <div class="row g-4">
+
+        <!-- Regular Room Card -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-4" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">
+                
+                <div class="card-body text-center text-dark">
+                    <h2 class="fw-bold">Regular</h2>
+                    <p class="mb-1">💰 Price: 200/day</p>
+                    <p class="mb-1">📏 Size: 15 ft</p>
+                    <p class="mb-1">👥 Capacity: Max person 5</p>
+                    <p class="mb-1">🛎 Services: TV, Bathroom, Food</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Room Card -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-4" style="background: linear-gradient(135deg, #c2e9fb, #a1c4fd);">
+                
+                <div class="card-body text-center text-dark">
+                    <h2 class="fw-bold">Premium</h2>
+                    <p class="mb-1">💰 Price: 400/day</p>
+                    <p class="mb-1">📏 Size: 30 ft</p>
+                    <p class="mb-1">👥 Capacity: Max person 5</p>
+                    <p class="mb-1">🛎 Services: Wifi, TV, Bathroom, AC, Food</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deluxe Room Card -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-4" style="background: linear-gradient(135deg, #f6d365, #fda085);">
+                
+                <div class="card-body text-center text-dark">
+                    <h2 class="fw-bold">Deluxe</h2>
+                    <p class="mb-1">💰 Price: 600/day</p>
+                    <p class="mb-1">📏 Size: 50 ft</p>
+                    <p class="mb-1">👥 Capacity: Max person 5</p>
+                    <p class="mb-1">🛎 Services: Wifi,TV,Bathroom,AC,Fridge,Food</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    </div>
+    <!--Room tables ends here-->
+
+    
+    {% endblock body %}

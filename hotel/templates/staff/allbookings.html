@@ -1,0 +1,190 @@
+{% extends 'basic.html' %}
+{% block title %}All Bookings{% endblock title %}
+
+{% block body %}
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary"><i class="fas fa-calendar-check me-2"></i>All Bookings</h2>
+        <div class="d-flex">
+            <div class="input-group me-2" style="max-width: 300px;">
+                <span class="input-group-text bg-transparent border-end-0">
+                    <i class="fas fa-search text-muted"></i>
+                </span>
+                <input type="text" id="searchInput" class="form-control border-start-0" placeholder="Search by name..." aria-label="Search">
+            </div>
+            <button class="btn btn-outline-secondary" id="clearSearch">
+                <i class="fas fa-times me-1"></i> Clear
+            </button>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">User</th>
+                            <th>Room</th>
+                            <th>Location</th>
+                            <th>Guests</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th class="text-end pe-4">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTable">
+                        {% for each_booking in bookings %}
+                        <tr class="booking-row">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2 fw-bold">
+                                        {{ each_booking.guest.username|first|upper }}
+                                    </div>
+                                    <div class="username">{{ each_booking.guest.username }}</div>
+                                </div>
+                            </td>
+                            <td class="fw-medium">{{ each_booking.room.roomnumber }}</td>
+                            <td>{{ each_booking.room.hotel.location }}</td>
+                            <td>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fas fa-user me-1 text-muted"></i> {{ each_booking.room.capacity }}
+                                </span>
+                            </td>
+                            <td>{{ each_booking.check_in }}</td>
+                            <td>{{ each_booking.check_out }}</td>
+                            <td class="text-end pe-4 fw-bold text-success">₹{{ each_booking.room.price }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card-footer bg-light text-center py-3">
+            <div id="noResults" class="text-muted d-none">
+                <i class="fas fa-search fa-2x mb-2"></i>
+                <p class="mb-0">No bookings found matching your search</p>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="text-muted" id="resultCount">Showing {{ bookings|length }} bookings</span>
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i> Search by username to filter results
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .avatar-sm {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+    
+    .table th {
+        border-top: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        color: #6c757d;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    
+    .table td {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        vertical-align: middle;
+    }
+    
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.03);
+    }
+    
+    #searchInput:focus {
+        box-shadow: none;
+        border-color: #86b7fe;
+    }
+    
+    @media (max-width: 768px) {
+        .d-flex.justify-content-between {
+            flex-direction: column;
+            align-items: flex-start !important;
+        }
+        
+        .d-flex.justify-content-between .d-flex {
+            margin-top: 1rem;
+            width: 100%;
+        }
+        
+        #searchInput {
+            max-width: none !important;
+        }
+        
+        .table-responsive {
+            font-size: 0.9rem;
+        }
+        
+        .card-footer > div {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .card-footer > div > div {
+            width: 100%;
+            text-align: center !important;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
+        const bookingRows = document.querySelectorAll('.booking-row');
+        const noResults = document.getElementById('noResults');
+        const resultCount = document.getElementById('resultCount');
+        
+        // Search functionality
+        searchInput.addEventListener('keyup', function() {
+            const searchText = this.value.toLowerCase();
+            let visibleCount = 0;
+            
+            bookingRows.forEach(row => {
+                const username = row.querySelector('.username').textContent.toLowerCase();
+                if (username.includes(searchText)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Show/hide no results message
+            if (visibleCount === 0 && searchText !== '') {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+            
+            // Update result count
+            resultCount.textContent = `Showing ${visibleCount} of {{ bookings|length }} bookings`;
+        });
+        
+        // Clear search functionality
+        {% comment %} clearSearch.addEventListener('click', function() { {% endcomment %}
+            searchInput.value = '';
+            bookingRows.forEach(row => {
+                row.style.display = '';
+            });
+            noResults.classList.add('d-none');
+            resultCount.textContent = `Showing {{ bookings|length }} bookings`;
+        });
+    });
+</script>
+{% endblock body %}

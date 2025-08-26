@@ -1,0 +1,126 @@
+{% extends 'basic.html' %}
+{% block title %}Login & Signup{% endblock title %}
+{% block body %}
+<style>
+    body {
+        background: linear-gradient(135deg, #4f46e5, #9333ea);
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .custom-card {
+        width: 100%;
+        max-width: 700px; /* Increased from 550px to make it larger */
+        min-height: 500px; /* Added more height for a bigger appearance */
+        margin: auto;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+        padding: 30px; /* More padding for bigger feel */
+    }
+    .custom-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 12px 30px rgba(79, 70, 229, 0.4);
+    }
+    .nav-tabs .nav-link {
+        font-size: 18px;
+        font-weight: 600;
+        color: #4f46e5;
+        border-radius: 10px 10px 0 0;
+        transition: all 0.3s ease;
+    }
+    .nav-tabs .nav-link.active {
+        background: #4f46e5;
+        color: white;
+    }
+    .form-control {
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 16px;
+    }
+    label {
+        font-size: 16px;
+        font-weight: 500;
+    }
+    .btn-primary {
+        background: #4f46e5;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+    }
+    .btn-primary:hover {
+        background: #9333ea;
+    }
+    .tab-content p {
+        font-size: 20px;
+        font-weight: bold;
+        color: #4f46e5;
+    }
+</style>
+
+<div class="container py-5">
+    <section>
+        <div class="card custom-card">
+            <div class="card-title">
+                <ul class="nav nav-tabs justify-content-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-toggle="tab" href="#loginTab">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#signupTab">Signup</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card-body">
+                <div class="tab-content">
+                    <!-- Login Form -->
+                    <div id="loginTab" class="container tab-pane active">
+                        <p class="text-center">User Login Form</p>
+                        <form action="/user/login" method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="email">Username:</label>
+                                <input type="text" class="form-control" id="email" placeholder="Enter username" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pwd">Password:</label>
+                                <input type="password" class="form-control" id="pwd" placeholder="Enter password" name="pswd" required>
+                            </div>
+                            <div class="form-group form-check">
+                                <label class="form-check-label">
+                                    <input class="form-check-input" type="checkbox" name="remember"> Remember me
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Login</button>
+                        </form>
+                    </div>
+
+                    <!-- Signup Form -->
+                    <div id="signupTab" class="container tab-pane fade">
+                        <p class="text-center">User Signup Form</p>
+                        <form action="/user/signup" method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="username">Username:</label>
+                                <input type="text" class="form-control" id="username" placeholder="Username" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password1">Password:</label>
+                                <input type="password" class="form-control" id="password1" placeholder="Enter password" name="password1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password2">Confirm Password:</label>
+                                <input type="password" class="form-control" id="password2" placeholder="Confirm password" name="password2" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock body %}

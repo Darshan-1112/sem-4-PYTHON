@@ -1,0 +1,144 @@
+{% extends 'basic.html' %}
+{% block title %}Edit Room{% endblock title %}
+{% block css %}
+<style>
+    /* Page background */
+    body {
+        background-color: #f9f9f9;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Card container */
+    .edit-room-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .edit-room-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 10px 25px rgba(0, 150, 255, 0.3);
+    }
+
+    /* Heading */
+    h1 {
+        font-size: 2rem;
+        font-weight: bold;
+        background: linear-gradient(90deg, #007BFF, #00C6FF);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* Form styling */
+    label {
+        font-weight: bold;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 1rem;
+        border: 1px solid #ddd;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-control:focus {
+        border-color: #007BFF;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+    }
+
+    /* Button styling */
+    .btn-save {
+        background: linear-gradient(90deg, #007BFF, #00C6FF);
+        border: none;
+        color: white;
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        border-radius: 8px;
+        width: 100%;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .btn-save:hover {
+        background: linear-gradient(90deg, #0056b3, #0096c7);
+        transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .edit-room-card {
+            padding: 20px;
+        }
+        h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+{% endblock css %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="edit-room-card mx-auto col-lg-6 col-md-8 col-sm-12">
+        <h1>Edit Room</h1>
+        <form action="/staff/panel/edit-room/edit" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Room Number:</label>
+                <input type="number" class="form-control" name="roomnumber" value="{{room.roomnumber}}" disabled>
+            </div>
+            <div class="form-group">
+                <label>Room Type:</label>
+                <select class="form-control" name="roomtype" id="roomtype">
+                    <option value="1">Premium</option>
+                    <option value="2">Deluxe</option>
+                    <option value="3">Basic</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Capacity:</label>
+                <input type="number" class="form-control" name="capacity" value="{{room.capacity}}">
+            </div>
+            <div class="form-group">
+                <label>Price:</label>
+                <input type="number" class="form-control" name="price" value="{{room.price}}">
+            </div>
+            <div class="form-group">
+                <label>Size:</label>
+                <input type="number" class="form-control" name="size" value="{{room.size}}">
+            </div>
+            <div class="form-group">
+                <label>Status:</label>
+                <select class="form-control" name="status" id="status">
+                    <option value="1">Available</option>
+                    <option value="2">Not Available</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Location:</label>
+                <input type="text" class="form-control" value="{{room.hotel.location}}" disabled>
+            </div>
+            <button type="submit" class="btn-save">Save</button>
+
+            <!-- Hidden fields -->
+            <input type="hidden" name="roomid" value="{{room.id}}">
+            <input type="hidden" name="roomtypevalue" id="roomtypevalue" value="{{room.room_type}}">
+            <input type="hidden" name="roomstatus" id="roomstatus" value="{{room.status}}">
+            <input type="hidden" name="hotel" value="{{room.hotel.id}}">
+            <input type="hidden" name="roomnumber" value="{{room.roomnumber}}">
+        </form>
+    </div>
+</div>
+{% endblock body %}
+
+{% block js %}
+<script>
+$(document).ready(function() {
+    // Set selected values for room type & status
+    $("#roomtype").val(Number($("#roomtypevalue").val()));
+    $("#status").val(Number($("#roomstatus").val()));
+});
+</script>
+{% endblock js %}

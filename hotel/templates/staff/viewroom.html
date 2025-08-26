@@ -1,0 +1,135 @@
+{% extends 'basic.html' %}
+{% block title %}View Room{% endblock title %}
+
+{% block body %}
+<style>
+    .room-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .room-card {
+        background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        border-radius: 15px;
+        padding: 25px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .room-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+    }
+
+    .room-card h3 {
+        font-size: 28px;
+        font-weight: bold;
+        text-align: center;
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    .room-details p {
+        font-size: 18px;
+        margin: 8px 0;
+        color: #222;
+    }
+
+    .booking-card {
+        background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+        border-radius: 15px;
+        padding: 20px;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+        overflow-x: auto;
+    }
+
+    .booking-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0, 191, 255, 0.6);
+    }
+
+    table {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background: rgba(255, 255, 255, 0.3);
+        font-size: 16px;
+    }
+
+    td {
+        font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+        .room-card, .booking-card {
+            width: 90%;
+        }
+    }
+</style>
+
+<div class="room-container">
+    <!-- Room Details Card -->
+    <div class="room-card">
+        <h3>Room Details</h3>
+        <div class="room-details">
+            <p><b>Number:</b> {{room.roomnumber}}</p>
+            <p><b>Type:</b> {{room.get_room_type_display}}</p>
+            <p><b>Capacity:</b> {{room.capacity}} person</p>
+            <p><b>Size:</b> {{room.size}} ft</p>
+            <p><b>Status:</b> {{room.get_status_display|capfirst}}</p>
+            <p><b>City:</b> {{room.hotel.location|capfirst}}</p>
+            <p><b>State:</b> {{room.hotel.state|capfirst}}</p>
+            <p><b>Country:</b> {{room.hotel.country|capfirst}}</p>
+        </div>
+    </div>
+
+    {% if reservations %}
+    <!-- Bookings Card -->
+    <div class="booking-card">
+        <h3>Bookings</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Person</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for each_detail in reservations %}
+                <tr>
+                    <td>{{each_detail.guest.username}}</td>
+                    <td>{{each_detail.room.capacity}}</td>
+                    <td>{{each_detail.check_in}}</td>
+                    <td>{{each_detail.check_out}}</td>
+                </tr>
+                {% endfor %}
+                <tr>
+                    <td colspan="4"><b>Total bookings:</b> {{reservations | length}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="booking-card">
+        <p>No bookings found</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock body %}
